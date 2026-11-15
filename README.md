@@ -109,4 +109,6 @@ zsh scripts/install-macos-agent.sh
 
 **站点地图**：`https://hedapeng.com/sitemap.xml`（构建时生成，含首页、栏目页和全部文章）。在 Search Console 的「站点地图」里填这个地址即可。
 
-**域名**：主域 `hedapeng.com`，`www.hedapeng.com` 由 GitHub Pages 自动 301 到主域。域名服务器在阿里云（dns9/dns10.hichina.com）：根域 `@` 用 4 条 A 记录指向 GitHub Pages（`185.199.108.153` / `.109` / `.110` / `.111`），`www` 用 CNAME 指向 `hedapeng1984.github.io`。仓库里的 `public/CNAME` 必须与主域一致 —— 它和 GitHub 的「自定义域」设置是一对，改一个不改都会导致证书签发到另一个域名上。
+**域名**：主域 `hedapeng.com`，`www.hedapeng.com` 由 GitHub Pages 自动 301 到主域，两者共用一张证书。域名服务器在阿里云（dns9/dns10.hichina.com）：根域 `@` 用 4 条 A 记录指向 GitHub Pages（`185.199.108.153` / `.109` / `.110` / `.111`），`www` 用 CNAME 指向 `hedapeng1984.github.io`；另有一条 TXT `_github-pages-challenge-hedapeng1984` 用于 GitHub 的域名所有权验证，**建议长期保留**（防域名劫持：域名指向 GitHub 但没被认领时，别人可以抢去做钓鱼站）。
+
+改主域要去**仓库级** `Settings → Pages →「自定义域」`，不是账号级 —— 账号级 `Settings → Pages` 只有「已验证的域」，没有自定义域输入框。改完等证书签发（1–15 分钟；签发期间 GitHub 会自动关掉强制 HTTPS，免得证书没到时站点不可用），证书 approved 之后再把「Enforce HTTPS」勾回来。仓库里的 `public/CNAME` 必须与主域一致。
