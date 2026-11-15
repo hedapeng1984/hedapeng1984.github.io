@@ -33,5 +33,10 @@
     "sha256": "ef32b0f1b0716e59dad8b73665ca574778cf9fdff3a96e69ecd96bf52ed069f7",
     "approvedAt": "2026-11-14T06:16:33.321Z",
     "fictional": false
+  },
+  "pipeline-self-test": {
+    "sha256": "738851aa3b576e67cdc77f38cee57d7a9b393307b5fe0a28619cd7ccf2deeb79",
+    "approvedAt": "2026-11-15T01:32:50.014Z",
+    "fictional": true
   }
 }
